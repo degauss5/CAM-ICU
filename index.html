@@ -4,6 +4,9 @@
 <meta charset="utf-8"><meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Calculadora CAM-ICU</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0b2a4a">
+<link rel="icon" href="icon-192.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@700&family=Source+Sans+3:wght@400;600;700&display=swap">
 <style>
 :root{color-scheme:light;--bg:#f4f8fc;--card:#fff;--ink:#0b2a4a;--mut:#47607a;--line:#b9d5ea;--pri:#0f5c94;--soft:#e8f2fa;--ok:#17663a;--oks:#e6f4ea;--bad:#a8161f;--bads:#fdeaea}
@@ -111,5 +114,6 @@ render();
 });
 render();
 </script>
+<script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js")</script>
 </body>
 </html>
