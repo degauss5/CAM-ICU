@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calculadora CAM-ICU</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@700&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light;--bg:#f4f8fc;--card:#fff;--ink:#0b2a4a;--mut:#47607a;--line:#b9d5ea;--pri:#0f5c94;--soft:#e8f2fa;--ok:#17663a;--oks:#e6f4ea;--bad:#a8161f;--bads:#fdeaea}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 "Source Sans 3",system-ui,sans-serif}
+button{font:inherit;color:inherit;cursor:pointer}button:focus-visible,summary:focus-visible{outline:3px solid var(--pri);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.wrap{max-width:960px;margin:0 auto;padding:16px}
+header{background:linear-gradient(180deg,#14406c,#0b2a4a);justify-content:space-between;color:#fff;border-radius:20px;padding:22px 24px;display:flex;gap:16px;align-items:center}
+header svg{flex:none}h1,h2,h3,.res strong,.ans,.tag,#flow span,.say,.rule{font-family:"Barlow Semi Condensed",sans-serif;font-weight:700}header div{text-align:center}h1{margin:0;font-size:clamp(1.7rem,6vw,2.8rem);line-height:1.1;letter-spacing:1px}@media (max-width:520px){header svg{display:none}header{justify-content:center!important}}header p{margin:4px 0 0;opacity:.9;font-size:.92rem}
+</style>
+<div class="wrap">
+<header><svg width="56" height="56" viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="32" cy="22" r="11"/><path d="M11 58c0-13 9-20 21-20s21 7 21 20"/><path d="M22 14l2-10h16l2 10M32 6v6M29 9h6"/></svg><div><h1>GUÍA CAM-ICU</h1><p>Valoración paso a paso del delirium en UCI</p></div><svg width="56" height="56" viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="32" cy="22" r="11"/><path d="M11 58c0-13 9-20 21-20s21 7 21 20"/><path d="M24 40v7a8 8 0 0 0 16 0v-7"/></svg></header>
+<style>
+.grid{display:grid;grid-template-columns:300px minmax(0,1fr);gap:16px;margin-top:16px;align-items:start}
+@media (max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}#panel{order:-1}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 8px 24px rgba(10,40,70,.07)}
+.card h2{margin:0 0 4px;font-size:.95rem}
+#flow{list-style:none;margin:12px 0 0;padding:0}
+#flow li{border:2px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:20px;position:relative;display:flex;gap:10px;align-items:center}
+#flow li:not(:last-child)::after{content:"";position:absolute;left:25px;top:100%;height:22px;width:2px;background:var(--line)}
+#flow b{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--c);color:#fff;font-size:.85rem}
+#flow span{font-size:.9rem;font-weight:600}#flow small{display:block;font-weight:400;color:var(--mut)}
+#flow li.on{border-color:var(--c);box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 18%,transparent)}
+</style>
+<div class="grid">
+<aside class="card"><h2>Algoritmo</h2><ol id="flow"></ol></aside>
+<main class="card" id="panel" aria-live="polite"></main>
+</div>
+<style>
+.tag{display:inline-block;background:var(--soft);color:var(--pri);border-radius:99px;padding:3px 12px;font-size:.8rem;font-weight:700}
+#panel h3{font-size:1.35rem;line-height:1.25;margin:12px 0 8px}
+.say{border-left:4px solid var(--pri);background:var(--soft);border-radius:0 12px 12px 0;padding:12px 16px;margin:14px 0;font-size:1.1rem;font-weight:600}
+.hint{color:var(--mut);font-size:.92rem}
+.months{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.months span{border:1px solid var(--line);border-radius:8px;padding:4px 10px;font-size:.9rem}
+.qs{padding:0;list-style:none;counter-reset:q}.qs li{counter-increment:q;display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:10px 0}.qs li span::before{content:counter(q) ". ";font-weight:700;color:var(--pri)}.qs em{flex:none;font-style:normal;font-size:.85rem;color:var(--mut)}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.ans{min-height:64px;border:2px solid var(--pri);border-radius:14px;background:var(--card);color:var(--pri);font-weight:700;font-size:1.05rem}.ans:hover{background:var(--soft)}
+.link{background:none;border:0;color:var(--mut);text-decoration:underline;padding:10px 0;margin-top:8px;margin-right:18px}
+details{margin-top:14px;border:1px solid var(--line);border-radius:12px;padding:10px 14px}summary{cursor:pointer;font-weight:600}
+.rass{display:grid;grid-template-columns:44px 1fr;gap:10px;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:8px 0;margin-top:4px;font-size:.9rem}.rass:hover{background:var(--soft)}.rass b{text-align:center}
+.res{border-radius:16px;padding:24px;text-align:center;border:2px solid}.res.pos{background:var(--bads);border-color:var(--bad);color:var(--bad)}.res.neg{background:var(--oks);border-color:var(--ok);color:var(--ok)}
+.res strong{display:block;font-size:1.7rem;line-height:1.2}
+.sum{padding:0;list-style:none}.sum li{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:8px 0}
+footer{color:var(--mut);font-size:.82rem;margin-top:16px;padding:0 4px}footer a{color:var(--pri)}
+.card{border-width:2px}.tag{background:linear-gradient(180deg,#1a74b3,#0f5c94);color:#fff}
+#flow b{background:linear-gradient(180deg,#1a74b3,#0f5c94);width:36px;height:36px;font-size:1rem}#flow li{background:#fff}#flow span{font-size:1.05rem}#flow span small{font-family:"Source Sans 3",sans-serif}#flow li.on{border-color:#0f5c94;box-shadow:0 0 0 4px #0f5c9430}
+.head{display:flex;gap:14px;align-items:center;margin-top:12px}.head svg{flex:none}.head h3{margin:0}
+.ans{border:0;color:#fff;background:linear-gradient(180deg,#1a74b3,#0f5c94)}.ans:hover{background:#0b4a78}.ans.g{background:linear-gradient(180deg,#23834c,#17663a)}.ans.r{background:linear-gradient(180deg,#c4232d,#a8161f)}
+.word{display:flex;flex-wrap:wrap;gap:5px;margin:12px 0}.word span{width:34px;height:44px;border:2px solid var(--line);border-radius:8px;display:grid;place-items:center;font:700 1.5rem "Barlow Semi Condensed",sans-serif;color:var(--pri)}.word span.a{background:var(--pri);border-color:var(--pri);color:#fff}
+.groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}.groups h4{margin:12px 0 0;color:var(--pri);border-bottom:2px solid var(--line)}
+.band{background:var(--pri);color:#fff;border-radius:8px;padding:6px 10px;text-align:center;font-weight:700;margin-top:14px}
+.res.pos{background:linear-gradient(180deg,#fff,#fdeaea)}.res.neg{background:linear-gradient(180deg,#fff,#e6f4ea)}.res.na{background:var(--soft);border-color:var(--pri);color:var(--ink)}
+.oct{width:118px;height:118px;margin:0 auto 12px;background:#17663a;color:#fff;display:grid;place-items:center;font:700 1.7rem "Barlow Semi Condensed",sans-serif;clip-path:polygon(30% 0,70% 0,100% 30%,100% 70%,70% 100%,30% 100%,0 70%,0 30%);box-shadow:inset 0 0 0 100px #17663a}
+.rule{margin-top:16px;border-radius:18px;padding:14px;text-align:center;color:#fff;background:linear-gradient(180deg,#c4232d,#a8161f);font-size:1.2rem}.rule strong{display:block;font-size:2rem}.rule small{display:block;font:400 .95rem "Source Sans 3",sans-serif}
+</style>
+<div class="rule">CAM-ICU POSITIVO si:<strong>(1 + 2) + (3 y/o 4)</strong><small>1 y 2 son siempre obligatorios + una alteración cognitiva o de consciencia.</small></div>
+<footer>
+<p><strong>Aviso:</strong> herramienta de apoyo para identificar confusión o delirium; no constituye un diagnóstico. El diagnóstico corresponde a un profesional sanitario cualificado tras la valoración clínica. No se guarda ningún dato.</p>
+<p>Basada en la infografía «Guía CAM-ICU». Puntos de corte según la <a href="https://vumc.org/cvicu/sites/default/files/2020-02/CAM-ICU-flowsheet.pdf" target="_blank" rel="noopener">hoja de flujo CAM-ICU de Vanderbilt</a>. Pendiente de validación por el responsable clínico de la unidad.</p>
+</footer>
+</div>
+<script>
+const S=[
+{n:"Cambio agudo / fluctuante",c:"#0f5c94",rule:"No → paro, negativo"},
+{n:"Alteración de la atención",c:"#0f5c94",rule:"0-1-2 errores → paro, negativo"},
+{n:"Nivel de conciencia",c:"#0f5c94",rule:"RASS ≠ 0 → positivo"},
+{n:"Alteración cognitiva",c:"#0f5c94",rule:"2 o más errores → positivo"}];
+const ic=p=>`<svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#0f5c94" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const I=['<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>','<path d="M7 11V7.5a1.5 1.5 0 0 1 3 0V11m0-1V6.5a1.5 1.5 0 0 1 3 0V10m0-2.5a1.5 1.5 0 0 1 3 0V11m0-1.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-1.5a6 6 0 0 1-4.6-2.2L4 15.5a1.6 1.6 0 0 1 2.4-2.1L7 14v-3"/>','<path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>','<path d="M9 21v-3H7a2 2 0 0 1-2-2v-2H3l2-4a7.5 7.5 0 1 1 12 6v5"/><circle cx="12" cy="10" r="3"/>'];
+const head=(i,t)=>`<div class="head">${ic(I[i])}<h3>${t}</h3></div>`;
+const R=[["+4","Combativo","Claramente combativo o violento; peligro para el personal"],["+3","Muy agitado","Tira de tubos o catéteres o se los retira; agresivo"],["+2","Agitado","Movimientos frecuentes sin propósito"],["+1","Inquieto","Ansioso, pero sin movimientos agresivos"],["0","Alerta y tranquilo",""],["−1","Ligeramente somnoliento","Responde a la voz; mantiene contacto visual más de 10 s"],["−2","Moderadamente somnoliento","Responde a la voz; contacto visual de menos de 10 s"],["−3","Muy somnoliento","Responde a la voz, sin contacto visual"],["−4","Solo despierta con dolor","No responde a la voz; responde a estímulo físico"],["−5","No despierta","Sin respuesta a la voz ni a estímulo físico"]];
+let step=0,log=[],result=null;
+const P=document.getElementById("panel");
+const btn=(a,b)=>`<div class="btns">${[a,b].map(x=>`<button class="ans ${x[2]}" data-a="${x[1]}">${x[0]}</button>`).join("")}</div>`;
+const grp=(g,q)=>`<div><h4>Grupo ${g}</h4><ul class="qs">${q.map(x=>`<li><span>${x[0]}</span><em>${x[1]}</em></li>`).join("")}</ul></div>`;
+const body=[
+()=>`${head(0,"Cambio agudo o curso fluctuante")}<p class="hint">¿Hay un cambio agudo respecto al estado mental basal, o ha fluctuado en las últimas 24 horas?</p><p class="hint"><strong>Antes de empezar:</strong> con RASS −4 o −5 no es aplicable.</p>${btn(["Sí","y",""],["No","n","g"])}<button class="link" data-a="na">Paciente con RASS −4 o −5</button>`,
+()=>`${head(1,"Alteración de la atención")}<div class="say">«Apriete mi mano cada vez que diga la letra A»</div><div class="word">${[..."CASABLANCA"].map(l=>`<span class="${l=="A"?"a":""}">${l}</span>`).join("")}</div><p class="hint">Es error no apretar con una «A» o apretar con otra letra.</p>${btn(["0-1-2 errores","n","g"],["3 o + errores","y",""])}`,
+()=>`${head(2,"Alteración del nivel de conciencia")}<p class="hint">Escala RASS actual. Toque un nivel o use los botones.</p><details open><summary>Escala RASS</summary>${R.map(r=>`<button class="rass" data-a="${r[0]=="0"?"n":r[0]=="−4"||r[0]=="−5"?"na":"y"}" data-r="${r[0]}"><b>${r[0]}</b><span><strong>${r[1]}</strong><br>${r[2]}</span></button>`).join("")}</details>${btn(["RASS = 0","n",""],["RASS ≠ 0","y","r"])}`,
+()=>`${head(3,"Alteración cognitiva")}<div class="band">1. Preguntas de Sí o No</div><p class="hint">Use un solo grupo en cada valoración.</p><div class="groups">${grp("A",[["¿Flota una piedra en el agua?","No"],["¿Hay peces en el mar?","Sí"],["¿Pesa 1 kg más que 2 kg?","No"],["¿Martillo para clavar un clavo?","Sí"]])}${grp("B",[["¿Flota una hoja en el agua?","Sí"],["¿Hay elefantes en el mar?","No"],["¿Pesan 2 kilos más que 1 kg?","Sí"],["¿Martillo para cortar madera?","No"]])}</div><div class="band">2. Órdenes motoras</div><ol><li>Muéstrele 2 dedos y dígale: «Muéstreme con su mano cuántos dedos hay aquí».</li><li>«Ahora haga lo mismo con la otra mano».</li></ol>${btn(["0-1 error","n","g"],["2 o + errores","y","r"])}`];
+const label=[{y:"Sí",n:"No",na:"RASS −4 / −5"},{y:"3 o + errores",n:"0-1-2 errores"},{y:"RASS ≠ 0",n:"RASS = 0",na:"RASS −4 / −5"},{y:"2 o + errores",n:"0-1 error"}];
+function render(){
+document.getElementById("flow").innerHTML=S.map((s,i)=>`<li style="--c:${s.c}" class="${!result&&i==step?"on":""}"><b>${i+1}</b><span>${s.n}<small>${log[i]?"Respuesta: "+log[i]:s.rule}</small></span></li>`).join("");
+const nav=`${log.length?'<button class="link" data-do="back">← Anterior</button><button class="link" data-do="reset">Reiniciar</button>':""}`;
+if(!result){P.innerHTML=`<span class="tag">Característica ${step+1} de 4</span>${body[step]()}${nav}`;return}
+const pos=result=="pos",na=result=="na";
+const title=na?"NO APLICABLE":pos?"CAM-ICU POSITIVO":"CAM-ICU NEGATIVO";
+const sub=na?"RASS −4 o −5: repetir la valoración más tarde":pos?(step==2?"CUMPLE 1+2+3":"CUMPLE 1+2+4"):step==3?"RASS = 0, 0-1 error en aptdo. 4":"Paro de la valoración";
+P.innerHTML=`<div class="res ${result}">${result=="neg"&&step<3?'<div class="oct">PARO</div>':""}<strong>${title}</strong>${sub}</div><ul class="sum">${log.map((a,i)=>a?`<li><span>${i+1}º ${S[i].n}</span><strong>${a}</strong></li>`:"").join("")}</ul><div class="btns" style="grid-template-columns:1fr"><button class="ans" data-do="reset">Nueva valoración</button></div><button class="link" data-do="back">← Corregir última respuesta</button>`;
+}
+P.addEventListener("click",e=>{
+const b=e.target.closest("button");if(!b)return;
+if(b.dataset.do=="reset"){step=0;log=[];result=null}
+else if(b.dataset.do=="back"){log.pop();step=log.length;result=null}
+else{const a=b.dataset.a,y=a=="y";log[step]=label[step][a]+(b.dataset.r?` (RASS ${b.dataset.r})`:"");
+if(a=="na")result="na";
+else if(!y&&(step==0||step==1||step==3))result="neg";
+else if(y&&(step==2||step==3))result="pos";
+else step++}
+render();
+});
+render();
+</script>
+</body>
+</html>
